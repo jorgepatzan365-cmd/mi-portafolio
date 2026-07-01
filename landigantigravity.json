@@ -1,0 +1,189 @@
+{
+  "name": "landigantigravity",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fb16eac0-0c2a-4de4-abf5-195cefa9ff8c",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -320,
+        -80
+      ],
+      "id": "b03d4fd3-de57-4f6c-a36c-790cfec8ef88",
+      "name": "Webhook",
+      "webhookId": "fb16eac0-0c2a-4de4-abf5-195cefa9ff8c"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ejjzRXFbLTjP-EvCLV9Mk--I3hZSI1P_WVzV9cjA2n8",
+          "mode": "list",
+          "cachedResultName": "LANDINGPRUEBA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ejjzRXFbLTjP-EvCLV9Mk--I3hZSI1P_WVzV9cjA2n8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ejjzRXFbLTjP-EvCLV9Mk--I3hZSI1P_WVzV9cjA2n8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NOMBRE": "={{ $json.body.nombre }}",
+            "TELEFONO": "={{ $json.body.telefono }}",
+            "SERVICIO DE INTERES": "={{ $json.body.servicio }}",
+            "FECHA": "={{ $json.body.fecha_solicitud }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "NOMBRE",
+              "displayName": "NOMBRE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TELEFONO",
+              "displayName": "TELEFONO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "SERVICIO DE INTERES",
+              "displayName": "SERVICIO DE INTERES",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FECHA",
+              "displayName": "FECHA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        -80
+      ],
+      "id": "8569fa05-53f9-4441-9261-846c12667a3d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iF1NhalfAJMvnl1B",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "jpatzan.app.n8n.cloud",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+            "content-length": "125",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "accept-language": "es,es-ES;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "2800:98:1633:2b0:dd26:f9a5:1974:fcc2",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "GT",
+            "cf-ray": "a13fcf3dbf193ce4-ATL",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "origin": "null",
+            "priority": "u=1, i",
+            "sec-ch-ua": "\"Microsoft Edge\";v=\"149\", \"Chromium\";v=\"149\", \"Not)A;Brand\";v=\"24\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "cross-site",
+            "x-forwarded-for": "2800:98:1633:2b0:dd26:f9a5:1974:fcc2, 104.22.56.131",
+            "x-forwarded-host": "jpatzan.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-swc-3-79bb64946-s95q7",
+            "x-is-trusted": "yes",
+            "x-real-ip": "2800:98:1633:2b0:dd26:f9a5:1974:fcc2"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "nombre": "jorge manuel",
+            "telefono": "51009013",
+            "servicio": "Diagnóstico con IA",
+            "fecha_solicitud": "2026-06-30T20:09:34.002Z"
+          },
+          "webhookUrl": "https://jpatzan.app.n8n.cloud/webhook/fb16eac0-0c2a-4de4-abf5-195cefa9ff8c",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "bdaa76c5-2814-4ad2-8d5d-40b46ef3950a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f72ab3b8a0aa612b065ab76673f33092a8af55ceea015ac3038da5fe1225aa54"
+  },
+  "nodeGroups": [],
+  "id": "ucdB2ET1YgYB8Vf2",
+  "tags": []
+}
